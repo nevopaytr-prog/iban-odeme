@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Hüsamettin Çavdar - Ödeme</title>
+<title>AMİDİ GOLD - Ödeme</title>
 
 <style>
 
@@ -41,11 +42,9 @@ body {
     margin: 0 auto 18px;
     border-radius: 50%;
     border: 2px solid #d4af37;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     color: #b08d20;
     font-size: 28px;
     font-weight: bold;
@@ -105,16 +104,12 @@ button {
     width: 100%;
     margin-top: 10px;
     padding: 16px;
-
     border: none;
     border-radius: 14px;
-
     background: #d4af37;
     color: #111111;
-
     font-size: 16px;
     font-weight: bold;
-
     cursor: pointer;
 }
 
@@ -122,8 +117,18 @@ button:hover {
     background: #c29f2f;
 }
 
+/* KUVEYT TÜRK */
 
-/* SADECE ZİRAAT BUTONU */
+.kuveyt-btn {
+    background: #00875a;
+    color: #ffffff;
+}
+
+.kuveyt-btn:hover {
+    background: #006b47;
+}
+
+/* ZİRAAT BANKASI */
 
 .ziraat-btn {
     background: #d32f2f;
@@ -134,11 +139,10 @@ button:hover {
     background: #b71c1c;
 }
 
-
 .mesaj {
     display: none;
     margin-top: 15px;
-    color: #b08d20;
+    color: #00875a;
     font-weight: bold;
 }
 
@@ -158,18 +162,57 @@ button:hover {
 <div class="kart">
 
     <div class="logo">
-        HÇ
+        AG
     </div>
 
-    <h1>
-        Hüsamettin Çavdar
-    </h1>
+    <h1>AMİDİ GOLD</h1>
 
     <div class="alt">
-        GÜVENLİ ÖDEME
+        ÖDEME BİLGİLERİ
     </div>
 
     <div class="cizgi"></div>
+
+
+    <!-- KUVEYT TÜRK -->
+
+    <div class="bilgi">
+
+        <div class="baslik">
+            HESAP SAHİBİ
+        </div>
+
+        <div class="deger">
+            AMİDİ GOLD
+        </div>
+
+        <div class="baslik">
+            BANKA
+        </div>
+
+        <div class="deger">
+            Kuveyt Türk
+        </div>
+
+        <div class="baslik">
+            IBAN
+        </div>
+
+        <div class="deger iban">
+            TR16 0020 5000 0918 3813 9000 01
+        </div>
+
+        <button
+            class="kuveyt-btn"
+            onclick="kopyala('TR160020500009183813900001','mesajKuveyt')">
+            KUVEYT TÜRK IBAN'I KOPYALA
+        </button>
+
+        <div class="mesaj" id="mesajKuveyt">
+            ✓ Kuveyt Türk IBAN kopyalandı
+        </div>
+
+    </div>
 
 
     <!-- ZİRAAT BANKASI -->
@@ -181,7 +224,7 @@ button:hover {
         </div>
 
         <div class="deger">
-            Hüsamettin Çavdar
+            AMİDİ GOLD
         </div>
 
         <div class="baslik">
@@ -197,12 +240,12 @@ button:hover {
         </div>
 
         <div class="deger iban">
-            TR07 0001 0011 5091 6792 5050 01
+            TR42 0001 0019 0198 3887 5550 01
         </div>
 
         <button
             class="ziraat-btn"
-            onclick="kopyala('TR070001001150916792505001','mesajZiraat')">
+            onclick="kopyala('TR420001001901983887555001','mesajZiraat')">
             ZİRAAT IBAN'I KOPYALA
         </button>
 
@@ -213,41 +256,25 @@ button:hover {
     </div>
 
 
-    <!-- VAKIFBANK -->
+    <!-- HAVALE AÇIKLAMASI -->
 
     <div class="bilgi">
 
         <div class="baslik">
-            HESAP SAHİBİ
+            HAVALE / EFT AÇIKLAMASI
         </div>
 
         <div class="deger">
-            Hüsamettin Çavdar
-        </div>
-
-        <div class="baslik">
-            BANKA
-        </div>
-
-        <div class="deger">
-            VakıfBank
-        </div>
-
-        <div class="baslik">
-            IBAN
-        </div>
-
-        <div class="deger iban">
-            TR98 0001 5001 5800 7330 9980 24
+            ELDEN ALDIĞIM ALTIN BEDELİ VE TC
         </div>
 
         <button
-            onclick="kopyala('TR980001500158007330998024','mesajVakif')">
-            VAKIFBANK IBAN'I KOPYALA
+            onclick="kopyala('ELDEN ALDIĞIM ALTIN BEDELİ VE TC','mesajAciklama')">
+            AÇIKLAMAYI KOPYALA
         </button>
 
-        <div class="mesaj" id="mesajVakif">
-            ✓ VakıfBank IBAN kopyalandı
+        <div class="mesaj" id="mesajAciklama">
+            ✓ Açıklama kopyalandı
         </div>
 
     </div>
@@ -255,6 +282,8 @@ button:hover {
 
     <div class="altbilgi">
         Ödeme yapmak için uygun banka hesabını seçebilirsiniz.
+        <br>
+        Para göndermeden önce alıcı bilgilerini kontrol ediniz.
     </div>
 
 </div>
@@ -262,9 +291,9 @@ button:hover {
 
 <script>
 
-function kopyala(iban, mesajId) {
+function kopyala(metin, mesajId) {
 
-    navigator.clipboard.writeText(iban).then(function() {
+    navigator.clipboard.writeText(metin).then(function() {
 
         const mesaj = document.getElementById(mesajId);
 
@@ -276,7 +305,7 @@ function kopyala(iban, mesajId) {
 
     }).catch(function() {
 
-        alert("IBAN kopyalanamadı. Lütfen tekrar deneyin.");
+        alert("Kopyalanamadı. Lütfen tekrar deneyin.");
 
     });
 
